@@ -1,0 +1,464 @@
+/* ═══════════════════════════════════════════
+   JOURNEY — SCROLL-DRIVEN PORTFOLIO
+   ═══════════════════════════════════════════ */
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+}
+
+/* ─── Main Container ─── */
+.journey-container {
+    min-height: 600vh;
+    position: relative;
+    transition: background 0.5s ease;
+}
+
+/* ─── Road ─── */
+.road {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 130px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.road-surface {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, #1a1a1a, #0d0d0d);
+}
+
+.road-edge {
+    position: absolute;
+    bottom: 100px;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.road-line {
+    position: absolute;
+    bottom: 48px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    display: flex;
+    gap: 30px;
+}
+
+.road-dash {
+    flex-shrink: 0;
+    width: 40px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 1px;
+}
+
+/* ─── Bike ─── */
+.bike-wrapper {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.bike-svg {
+    width: 120px;
+    height: 80px;
+}
+
+.bike-body-fill {
+    fill: #333;
+}
+
+.bike-accent {
+    fill: #e63946;
+}
+
+.bike-wheel-stroke {
+    fill: none;
+    stroke: #ccc;
+    stroke-width: 2;
+}
+
+.bike-spoke {
+    fill: none;
+    stroke: #666;
+    stroke-width: 0.8;
+}
+
+.bike-hub {
+    fill: #999;
+}
+
+/* Bike bobbing */
+.bike-wrapper {
+    animation: bikeBob 0.8s ease-in-out infinite;
+}
+
+@keyframes bikeBob {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-2px);
+    }
+}
+
+/* ─── Scene Sections ─── */
+.scene {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+}
+
+.content-box {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 50px 70px;
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    color: white;
+    max-width: 700px;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.content-box h1 {
+    font-size: clamp(32px, 5vw, 60px);
+    margin: 0 0 16px 0;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.content-box p {
+    font-size: clamp(14px, 2vw, 20px);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 2px;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* ─── Milestone Markers ─── */
+.milestone {
+    position: absolute;
+    bottom: 120px;
+    z-index: 15;
+}
+
+.milestone-post {
+    width: 3px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05));
+    margin: 0 auto;
+}
+
+.milestone-sign {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 8px 16px;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+}
+
+.milestone-sign span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Parallax layers ─── */
+.parallax-layer {
+    position: fixed;
+    bottom: 100px;
+    width: 100%;
+    pointer-events: none;
+    z-index: 8;
+}
+
+/* Mountains/Hills silhouette */
+.hills {
+    position: fixed;
+    bottom: 100px;
+    width: 200%;
+    height: 200px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hill {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-1 {
+    width: 600px;
+    height: 150px;
+    left: 5%;
+    background: rgba(20, 20, 30, 0.8);
+}
+
+.hill-2 {
+    width: 800px;
+    height: 120px;
+    left: 25%;
+    background: rgba(15, 15, 25, 0.7);
+}
+
+.hill-3 {
+    width: 500px;
+    height: 180px;
+    left: 55%;
+    background: rgba(25, 25, 35, 0.9);
+}
+
+.hill-4 {
+    width: 700px;
+    height: 130px;
+    left: 75%;
+    background: rgba(18, 18, 28, 0.75);
+}
+
+/* ─── Stars (night phase) ─── */
+.stars-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ─── Sun / Moon ─── */
+.celestial-body {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+    transition: all 0.5s ease;
+}
+
+.sun {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd700, #ff8c00);
+    box-shadow: 0 0 40px rgba(255, 200, 0, 0.4), 0 0 80px rgba(255, 150, 0, 0.2);
+}
+
+.moon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e8e8ff, #c0c0d0);
+    box-shadow: 0 0 30px rgba(200, 200, 255, 0.3), 0 0 60px rgba(150, 150, 255, 0.15);
+}
+
+/* ─── Trees silhouette ─── */
+.trees-layer {
+    position: fixed;
+    bottom: 100px;
+    width: 100%;
+    height: 80px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.tree {
+    position: absolute;
+    bottom: 0;
+}
+
+.tree-trunk {
+    width: 4px;
+    height: 20px;
+    background: rgba(30, 30, 30, 0.9);
+    margin: 0 auto;
+}
+
+.tree-top {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 40px solid rgba(20, 40, 20, 0.8);
+}
+
+/* ─── Scroll Indicator ─── */
+.scroll-indicator {
+    position: fixed;
+    bottom: 145px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    animation: fadeInOut 3s ease infinite;
+}
+
+@keyframes fadeInOut {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ─── Progress bar ─── */
+.journey-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.5));
+    z-index: 100;
+    transform-origin: left;
+}
+
+/* ─── Entrance ─── */
+.journey-enter {
+    animation: journeyReveal 1.5s ease both;
+}
+
+@keyframes journeyReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ─── Detail Cards inside scenes ─── */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: border-color 0.3s ease;
+}
+
+.detail-item:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.detail-item h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.detail-item span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+/* ─── Tags in scenes ─── */
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.scene-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.scene-tag:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .content-box {
+        padding: 30px 35px;
+        margin: 0 20px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bike-svg {
+        width: 80px;
+        height: 55px;
+    }
+}

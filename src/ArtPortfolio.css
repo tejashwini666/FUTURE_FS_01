@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap');
+
+/* Main Wrapper - Locks Scroll */
+.art-container {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #050505;
+    /* Deep rich black */
+    position: relative;
+    font-family: 'Syncopate', sans-serif;
+    /* Wide, bold, artistic font */
+}
+
+/* 3D WebGL Canvas Layer */
+.art-canvas-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Behind text */
+}
+
+/* Bold Overlay Text (Like Alannn) */
+.art-hero-text {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    z-index: 2;
+    /* In front of 3D */
+    pointer-events: none;
+    /* Let mouse interact with 3D behind it */
+    transition: opacity 0.4s ease;
+}
+
+.art-hero-text.fade-out {
+    opacity: 0;
+}
+
+.art-title {
+    font-size: clamp(60px, 12vw, 150px);
+    font-weight: 700;
+    color: #ffffff;
+    margin: -10px 0;
+    line-height: 0.85;
+    letter-spacing: -2px;
+    mix-blend-mode: difference;
+    /* Highly stylized blend with the changing 3D colors */
+    text-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    /* Pop out from background edge cases */
+}
+
+.art-title-offset {
+    margin-left: 10vw;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+}
+
+.art-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 30px;
+    text-transform: uppercase;
+}
+
+/* Minimalist "Stack" Menu Button */
+.art-menu-btn {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: none;
+    z-index: 999;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    mix-blend-mode: difference;
+}
+
+.menu-line {
+    width: 30px;
+    height: 2px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, width 0.3s ease;
+}
+
+.art-menu-btn:hover .menu-line:first-child {
+    width: 36px;
+}
+
+.art-menu-btn:hover .menu-line:last-child {
+    width: 24px;
+}
+
+/* Cross animation when open */
+.art-menu-btn.open .menu-line:first-child {
+    transform: translateY(5px) rotate(45deg);
+    width: 30px;
+}
+
+.art-menu-btn.open .menu-line:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+    width: 30px;
+}
+
+/* Full Screen Dark Overlay Menu */
+.art-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(15px);
+    z-index: 99;
+    /* Below button but above everything else */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.art-menu-overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.art-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.art-nav-link {
+    font-size: clamp(48px, 8vw, 100px);
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+.art-nav-link:hover {
+    color: #ffffff;
+    -webkit-text-stroke: 1px transparent;
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(255, 0, 68, 0.4);
+    /* Glow matching the gem */
+}
+
+.art-socials {
+    position: absolute;
+    bottom: 50px;
+    display: flex;
+    gap: 30px;
+}
+
+.art-socials a {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.art-socials a:hover {
+    color: #ffffff;
+    transform: translateY(-5px);
+}

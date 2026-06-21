@@ -1,0 +1,27 @@
+{
+    "name": "tejashwini-reddy-portfolio",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@react-three/drei": "^9.122.0",
+        "@react-three/fiber": "^8.18.0",
+        "@web3forms/react": "^1.1.3",
+        "framer-motion": "^12.35.0",
+        "gsap": "^3.14.2",
+        "motion": "^12.34.5",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-icons": "^5.6.0",
+        "three": "^0.183.2"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-react": "^4.3.4",
+        "vite": "^6.0.0"
+    }
+}
